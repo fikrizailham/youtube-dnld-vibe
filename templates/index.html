@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YT Lossless Downloader</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>YouTube Downloader</h1>
+      <p class="subtitle">Downloads the original video &amp; audio streams and remuxes them without re-encoding &mdash; no quality loss.</p>
+    </header>
+
+    <form id="url-form" class="url-form">
+      <input type="url" id="url-input" placeholder="Paste a YouTube video URL..." required />
+      <button type="submit" id="fetch-btn">Fetch</button>
+    </form>
+
+    <div id="error-box" class="error-box hidden"></div>
+
+    <section id="video-card" class="video-card hidden">
+      <img id="thumb" alt="thumbnail" />
+      <div class="video-info">
+        <h2 id="video-title"></h2>
+        <p id="video-meta"></p>
+
+        <label for="format-select">Quality</label>
+        <select id="format-select"></select>
+
+        <div class="actions">
+          <button id="download-video-btn">Download Video (best quality)</button>
+          <button id="download-audio-btn" class="secondary">Download Audio Only (original)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="progress-card" class="progress-card hidden">
+      <p id="progress-label">Starting...</p>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <a id="download-link" class="hidden" download>Save file</a>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
